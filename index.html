@@ -13,6 +13,7 @@
             --text-color: #ffffff;
             --tab-inactive: #222;
             --price-tag: #00ff88;
+            --discount-color: #ff4444;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
@@ -84,6 +85,48 @@
             width: 100%;
         }
 
+        /* Estilos do Cupom */
+        .coupon-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            border: 1px dashed var(--primary-color);
+        }
+
+        .coupon-input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .coupon-input {
+            flex: 1;
+            background: #000;
+            border: 1px solid #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .coupon-btn {
+            background: var(--primary-color);
+            color: #000;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .discount-info {
+            color: var(--discount-color);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
         .details-page {
             display: none;
             position: fixed;
@@ -94,10 +137,7 @@
             padding: 40px 20px;
         }
 
-        .details-container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
+        .details-container { max-width: 600px; margin: 0 auto; }
 
         .category-title {
             color: var(--primary-color);
@@ -110,12 +150,7 @@
             padding-bottom: 5px;
         }
 
-        .category-desc {
-            color: #888;
-            font-size: 0.8rem;
-            margin-bottom: 15px;
-            font-style: italic;
-        }
+        .category-desc { color: #888; font-size: 0.8rem; margin-bottom: 15px; font-style: italic; }
 
         .option-btn {
             width: 100%;
@@ -214,42 +249,11 @@
         <div class="details-container">
             <button onclick="closeDetails('massage-details')" style="background:none; border:none; color:var(--primary-color); font-weight:bold; margin-bottom:20px; cursor:pointer;">← Voltar</button>
             <h1 style="color: var(--primary-color); font-family: 'Black Ops One';">MENU DE MASSAGENS</h1>
-            
             <div class="category-title">Linha Simples</div>
-            <p class="category-desc">Sem creme, sem áudio, no sofá.</p>
-            <button class="option-btn" onclick="addToCart('Pés (Simples - 20 min)', 7)"><span>🦶 Pés (20 min)</span> <b>R$ 7,00</b></button>
-            <button class="option-btn" onclick="addToCart('Panturrilha (Simples - 22 min)', 8)"><span>🦵 Panturrilha (22 min)</span> <b>R$ 8,00</b></button>
-            <button class="option-btn" onclick="addToCart('Costas (Simples - 20 min)', 10)"><span>💪 Costas (20 min)</span> <b>R$ 10,00</b></button>
-            <button class="option-btn" onclick="addToCart('Pés + Costas (Simples - 25 min)', 15)"><span>✨ Pés + Costas (25 min)</span> <b>R$ 15,00</b></button>
-            <button class="option-btn" onclick="addToCart('Completa (Simples - 30 min)', 20)"><span>🌀 Pés, Costas e Pant. (30 min)</span> <b>R$ 20,00</b></button>
-            
-            <div class="category-title">Linha Premium</div>
-            <p class="category-desc">No sofá, com creme e sem áudio.</p>
-            <button class="option-btn" onclick="addToCart('Costas Premium (30 min)', 14)"><span>💎 Costas Premium (30 min)</span> <b>R$ 14,00</b></button>
-            <button class="option-btn" onclick="addToCart('Pés + Costas Premium (35 min)', 20)"><span>💎 Pés + Costas Premium (35 min)</span> <b>R$ 20,00</b></button>
-            <button class="option-btn" onclick="addToCart('Completa Premium (30 min)', 23)"><span>💎 Pés, Costas e Pant. (30 min)</span> <b>R$ 23,00</b></button>
-            
+            <button class="option-btn" onclick="addToCart('Pés (Simples)', 7)"><span>🦶 Pés (20 min)</span> <b>R$ 7,00</b></button>
+            <button class="option-btn" onclick="addToCart('Costas (Simples)', 10)"><span>💪 Costas (20 min)</span> <b>R$ 10,00</b></button>
             <div class="category-title">Experiência VIP</div>
-            <p class="category-desc">Tudo incluso.</p>
-            <button class="option-btn" style="border-color: gold;" onclick="addToCart('Massagem VIP (Tudo Incluso - 50 min)', 35)"><span>👑 MASSAGEM VIP (50 min)</span> <b>R$ 35,00</b></button>
-            <div style="height: 50px;"></div>
-        </div>
-    </div>
-
-    <!-- TELA DE DETALHES: CABELO -->
-    <div id="hair-details" class="details-page">
-        <div class="details-container">
-            <button onclick="closeDetails('hair-details')" style="background:none; border:none; color:var(--primary-color); font-weight:bold; margin-bottom:20px; cursor:pointer;">← Voltar</button>
-            <h1 style="color: var(--primary-color); font-family: 'Black Ops One';">MEXER NO CABELO</h1>
-            
-            <div class="category-title">Apenas Cafuné</div>
-            <button class="option-btn" onclick="addToCart('Cafuné (Simples - 25 min)', 14)"><span>😴 Cafuné Simples (25 min)</span> <b>R$ 14,00</b></button>
-            <button class="option-btn" onclick="addToCart('Cafuné (Premium - 35 min)', 17)"><span>💎 Cafuné Premium (35 min)</span> <b>R$ 17,00</b></button>
-
-            <div class="category-title">Combos Relaxantes</div>
-            <button class="option-btn" onclick="addToCart('Cafuné + Pés (35 min)', 22)"><span>✨ Cafuné + Pés (35 min)</span> <b>R$ 22,00</b></button>
-            <button class="option-btn" onclick="addToCart('Cafuné + Pés (Premium - 45 min)', 25)"><span>👑 Cafuné + Pés Premium (45 min)</span> <b>R$ 25,00</b></button>
-            <div style="height: 50px;"></div>
+            <button class="option-btn" style="border-color: gold;" onclick="addToCart('Massagem VIP', 35)"><span>👑 MASSAGEM VIP</span> <b>R$ 35,00</b></button>
         </div>
     </div>
 
@@ -263,50 +267,40 @@
         <button class="tab-btn" onclick="openTab(event, 'bem-estar')">💆 Bem-estar</button>
     </div>
 
-    <!-- ABA LIMPEZA -->
     <div id="limpeza" class="tab-content active">
         <div class="grid">
             <div class="service-card">
                 <h3>🍽️ Lavar Vasilhas</h3>
                 <button class="select-btn" onclick="toggleOptions(this)">Selecionar Opções</button>
                 <div class="options-container" style="display:none">
-                    <button class="option-btn" onclick="addToCart('Louça (Pouco Suja - Dia Marcado)', 7)"><span>Pouco Suja (Dia Marcado)</span> <b>R$ 7,00</b></button>
-                    <button class="option-btn" onclick="addToCart('Louça (Muito Suja - Dia Marcado)', 10)"><span>Muito Suja (Dia Marcado)</span> <b>R$ 10,00</b></button>
-                    <button class="option-btn" onclick="addToCart('Louça (Pouco Suja - Quando Pedir)', 7)"><span>Pouco Suja (Quando Pedir)</span> <b>R$ 7,00</b></button>
-                    <button class="option-btn" onclick="addToCart('Louça (Muito Suja - Quando Pedir)', 14)"><span>Muito Suja (Quando Pedir)</span> <b>R$ 14,00</b></button>
+                    <button class="option-btn" onclick="addToCart('Louça (Simples)', 7)"><span>Pouco Suja</span> <b>R$ 7,00</b></button>
+                    <button class="option-btn" onclick="addToCart('Louça (Pesada)', 14)"><span>Muito Suja</span> <b>R$ 14,00</b></button>
                 </div>
             </div>
-
             <div class="service-card">
                 <h3>🚿 Lavar Quintal</h3>
                 <button class="select-btn" onclick="toggleOptions(this)">Selecionar Opções</button>
                 <div class="options-container" style="display:none">
-                    <button class="option-btn" onclick="addToCart('Quintal (Limpeza Normal)', 7)"><span>1. Limpeza Normal</span> <b>R$ 7,00</b></button>
-                    <button class="option-btn" onclick="addToCart('Quintal (Limpeza Pesada)', 14)"><span>2. Limpeza Pesada</span> <b>R$ 14,00</b></button>
+                    <button class="option-btn" onclick="addToCart('Quintal (Normal)', 7)"><span>1. Limpeza Normal</span> <b>R$ 7,00</b></button>
+                    <button class="option-btn" onclick="addToCart('Quintal (Pesada)', 14)"><span>2. Limpeza Pesada</span> <b>R$ 14,00</b></button>
                 </div>
             </div>
-
             <div class="service-card">
                 <h3>🚗 Lavar o Carro</h3>
                 <button class="select-btn" onclick="toggleOptions(this)">Selecionar Opções</button>
                 <div class="options-container" style="display:none">
-                    <button class="option-btn" onclick="addToCart('Lavar Carro (1. Apenas Exterior)', 7)"><span>1. Apenas Exterior</span> <b>R$ 7,00</b></button>
-                    <button class="option-btn" onclick="addToCart('Lavar Carro (2. Completo)', 14)"><span>2. Completo (Int + Ext)</span> <b>R$ 14,00</b></button>
+                    <button class="option-btn" onclick="addToCart('Carro (Exterior)', 7)"><span>1. Apenas Exterior</span> <b>R$ 7,00</b></button>
+                    <button class="option-btn" onclick="addToCart('Carro (Completo)', 14)"><span>2. Completo (Int + Ext)</span> <b>R$ 14,00</b></button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ABA BEM-ESTAR -->
     <div id="bem-estar" class="tab-content">
         <div class="grid">
             <div class="service-card">
                 <h3>💆‍♂️ Massagem</h3>
-                <button class="select-btn" onclick="openDetails('massage-details')">Ver Menu e Descrições</button>
-            </div>
-            <div class="service-card">
-                <h3>💇‍♂️ Mexer no Cabelo</h3>
-                <button class="select-btn" onclick="openDetails('hair-details')">Ver Opções e Cafuné</button>
+                <button class="select-btn" onclick="openDetails('massage-details')">Ver Menu</button>
             </div>
         </div>
     </div>
@@ -319,22 +313,40 @@
     <div id="cart-modal" class="modal">
         <div class="modal-content">
             <h2 style="color: var(--primary-color)">🛒 Carrinho</h2>
-            <div id="cart-list" style="margin-top: 20px;"></div>
-            <div style="display: flex; justify-content: space-between; margin-top: 20px; font-weight: bold; border-top: 1px solid #333; padding-top: 10px">
-                <span>Total:</span>
-                <span id="cart-total" style="color: var(--price-tag)">R$ 0,00</span>
+            <div id="cart-list" style="margin-top: 20px; max-height: 200px; overflow-y: auto;"></div>
+            
+            <div class="coupon-section">
+                <label style="font-size: 0.8rem; color: #aaa;">Possui cupom de desconto?</label>
+                <div class="coupon-input-group">
+                    <input type="text" id="coupon-code" class="coupon-input" placeholder="Digite o código">
+                    <button class="coupon-btn" onclick="applyCoupon()">Aplicar</button>
+                </div>
+                <div id="discount-msg" class="discount-info">Desconto de 40% aplicado! ✅</div>
             </div>
-            <button class="btn-main" onclick="sendWhatsApp()">Finalizar Pedido via WhatsApp</button>
-            <button onclick="toggleModal('cart-modal')" style="background:none; border:none; color:#777; width:100%; margin-top:15px; cursor:pointer;">Continuar Comprando</button>
+
+            <div style="margin-top: 20px; font-weight: bold; border-top: 1px solid #333; padding-top: 10px">
+                <div style="display: flex; justify-content: space-between; color: #888; font-size: 0.9rem;" id="subtotal-row">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">R$ 0,00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 1.2rem; margin-top: 5px;">
+                    <span>Total:</span>
+                    <span id="cart-total" style="color: var(--price-tag)">R$ 0,00</span>
+                </div>
+            </div>
+            <button class="btn-main" onclick="sendWhatsApp()">Finalizar via WhatsApp</button>
+            <button onclick="toggleModal('cart-modal')" style="background:none; border:none; color:#777; width:100%; margin-top:15px; cursor:pointer;">Fechar</button>
         </div>
     </div>
 
     <script>
         let cart = [];
+        let discountActive = false;
 
-        function openDetails(id) { document.getElementById(id).style.display = 'block'; document.body.style.overflow = 'hidden'; }
-        function closeDetails(id) { document.getElementById(id).style.display = 'none'; document.body.style.overflow = 'auto'; }
         function toggleOptions(btn) { const container = btn.nextElementSibling; container.style.display = container.style.display === 'block' ? 'none' : 'block'; }
+        function openDetails(id) { document.getElementById(id).style.display = 'block'; }
+        function closeDetails(id) { document.getElementById(id).style.display = 'none'; }
+        function toggleModal(id) { const m = document.getElementById(id); m.style.display = m.style.display === 'block' ? 'none' : 'block'; }
 
         function addToCart(nome, preco) {
             cart.push({ nome, preco });
@@ -345,23 +357,45 @@
             updateUI();
         }
 
+        function applyCoupon() {
+            const code = document.getElementById('coupon-code').value.trim().toUpperCase();
+            if(code === 'OFF40' || code === 'KAIO40') {
+                discountActive = true;
+                document.getElementById('discount-msg').style.display = 'block';
+                updateUI();
+            } else {
+                alert("Cupom inválido!");
+            }
+        }
+
         function updateUI() {
             const badge = document.getElementById('cart-badge');
             badge.style.display = cart.length > 0 ? 'flex' : 'none';
             badge.innerText = cart.length;
+
             const list = document.getElementById('cart-list');
             list.innerHTML = cart.map((item, index) => `
-                <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #222; font-size: 0.9rem;">
+                <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #222; font-size: 0.85rem;">
                     <span>${item.nome}</span>
-                    <span>R$ ${item.preco.toFixed(2)} <span onclick="remove(${index})" style="color:red; cursor:pointer; margin-left:15px">✕</span></span>
+                    <span>R$ ${item.preco.toFixed(2)} <span onclick="remove(${index})" style="color:red; cursor:pointer; margin-left:10px">✕</span></span>
                 </div>
             `).join('');
-            const total = cart.reduce((sum, i) => sum + i.preco, 0);
+
+            const subtotal = cart.reduce((sum, i) => sum + i.preco, 0);
+            let total = subtotal;
+
+            if(discountActive) {
+                total = subtotal * 0.60;
+                document.getElementById('subtotal-row').style.display = 'flex';
+            } else {
+                document.getElementById('subtotal-row').style.display = 'none';
+            }
+
+            document.getElementById('cart-subtotal').innerText = `R$ ${subtotal.toFixed(2)}`;
             document.getElementById('cart-total').innerText = `R$ ${total.toFixed(2)}`;
         }
 
         function remove(idx) { cart.splice(idx, 1); updateUI(); }
-        function toggleModal(id) { const m = document.getElementById(id); m.style.display = m.style.display === 'block' ? 'none' : 'block'; }
 
         function openTab(evt, tabName) {
             document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
@@ -371,18 +405,16 @@
         }
 
         function sendWhatsApp() {
-            if (cart.length === 0) {
-                alert("Seu carrinho está vazio!");
-                return;
-            }
-            const total = cart.reduce((sum, i) => sum + i.preco, 0);
-            let message = "*SOLICITAÇÃO DE SERVIÇO - KAIO SERVICE'S*\n\n";
-            cart.forEach((item, index) => {
-                message += `${index + 1}. ${item.nome} - R$ ${item.preco.toFixed(2)}\n`;
-            });
-            message += `\n*TOTAL: R$ ${total.toFixed(2)}*`;
-            const encodedMessage = encodeURIComponent(message);
-            window.open(`https://wa.me/5531989755038?text=${encodedMessage}`, '_blank');
+            if (cart.length === 0) return alert("Carrinho vazio!");
+            const subtotal = cart.reduce((sum, i) => sum + i.preco, 0);
+            const total = discountActive ? subtotal * 0.6 : subtotal;
+            
+            let message = "*NOVO PEDIDO - KAIO SERVICE'S*\n\n";
+            cart.forEach((item, i) => message += `${i+1}. ${item.nome} - R$ ${item.preco.toFixed(2)}\n`);
+            if(discountActive) message += `\n*Cupom 40% Aplicado!*`;
+            message += `\n*TOTAL FINAL: R$ ${total.toFixed(2)}*`;
+            
+            window.open(`https://wa.me/5531989755038?text=${encodeURIComponent(message)}`, '_blank');
         }
     </script>
 </body>
